@@ -1,0 +1,482 @@
+@use '../styles/globals' as *;
+@use "sass:color";
+
+.user-details-page {
+  width: 100%;
+  max-width: none;
+
+  padding: 40px;
+  box-sizing: border-box;
+
+  @include xl {
+    padding: 32px;
+  }
+
+  @include lg {
+    padding: 24px;
+  }
+
+  @include md {
+    padding: 20px 16px;
+  }
+
+  @include sm {
+    padding: 16px;
+  }
+
+  @include xs {
+    padding: 12px;
+  }
+}
+
+.user-details-page .back-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: $text-body;
+  font-size: 13px;
+  cursor: pointer;
+  margin-bottom: 16px;
+  transition: color 0.2s;
+
+  svg { opacity: 0.7; flex-shrink: 0; }
+  &:hover { color: $primary-dark; }
+
+  @include md  { font-size: 14px; margin-bottom: 20px; }
+  @include lg  { margin-bottom: 24px; }
+}
+
+.user-details-page
+.details-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 24px;
+  width: 100%;
+
+  h1 {
+    font-size: 24px;
+    font-weight: 600;
+    color: $primary-dark;
+    margin: 0;
+  }
+
+  // Mobile
+  @media (max-width: 650px) {
+    flex-direction: column;
+    align-items: flex-start;
+
+    h1 {
+      font-size: 20px;
+    }
+  }
+
+  .header-actions {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+
+    @media (max-width: 650px) {
+      width: 100%;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+
+    button {
+      min-width: 0;
+      padding: 10px 14px;
+      border-radius: $radius;
+      font-size: 12px;
+      font-weight: 600;
+      text-transform: uppercase;
+      white-space: nowrap;
+      transition: all 0.2s;
+
+      @media (max-width: 350px) {
+        font-size: 10px;
+        padding: 8px;
+      }
+    }
+
+    .blacklist-btn {
+      border: 1px solid $red;
+      color: $red;
+      background: transparent;
+
+      &:hover {
+        background: $red;
+        color: #fff;
+      }
+    }
+
+    .activate-btn {
+      border: 1px solid $primary;
+      color: $primary;
+      background: transparent;
+
+      &:hover {
+        background: $primary;
+        color: #fff;
+      }
+    }
+  }
+}
+
+.user-details-page .user-profile-card {
+  background: $white;
+  border-radius: $radius-lg;
+  box-shadow: $shadow-card;
+  width: 100%;
+  box-sizing: border-box;
+  overflow: hidden;
+
+  padding: 12px 12px 0;
+  @include xs  { padding: 12px 12px 0; }
+  @include sm  { padding: 16px 16px 0; }
+  @include md  { padding: 20px 20px 0; }
+  @include lg  { padding: 24px 24px 0; }
+  @media (min-width: 1281px) { padding: 32px 32px 0; }
+}
+
+.user-details-page .profile-top {
+  display: flex;
+  // align-items: center;
+  // justify-content: space-between;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: 20px;
+  padding-bottom: 16px;
+  border-bottom: 1px solid $border;
+  width: 100%;
+  box-sizing: border-box;
+
+  @include sm  { padding-bottom: 20px;}
+  @include md  { padding-bottom: 24px; }
+
+  .avatar {
+    width: 48px; height: 48px; border-radius: 50%;
+    // background: linear-gradient(135deg, #c4c4c4, #a0a0a0);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 18px; color: #fff; flex-shrink: 0;
+    margin-right: 10px;
+    margin-bottom: 12px;
+
+    @include xs  { width: 52px; height: 52px; font-size: 20px; }
+    @include sm  { width: 60px; height: 60px; font-size: 22px; margin-right: 14px; }
+    @include md  { width: 72px; height: 72px; font-size: 26px; margin-right: 16px; }
+    @include lg  { width: 80px; height: 80px; font-size: 28px; margin-right: 20px; }
+    @media (min-width: 1281px) { width: 100px; height: 100px; font-size: 36px; }
+  }
+
+  .profile-info {
+    // flex: 1;
+    min-width: 0;
+    margin-bottom: 12px;
+
+    h2 {
+      font-size: 14px; font-weight: 700;
+      color: $primary-dark; margin-bottom: 3px;
+      word-break: break-word;
+
+      @include xs  { font-size: 15px; }
+      @include sm  { font-size: 16px; }
+      @include md  { font-size: 17px; }
+      @include lg  { font-size: 18px; }
+      @media (min-width: 1281px) { font-size: 22px; margin-bottom: 4px; }
+    }
+    .user-id {
+      font-size: 11px; color: $text-body;
+      word-break: break-all;
+      @include sm  { font-size: 12px; }
+      @include lg  { font-size: 14px; }
+    }
+  }
+
+  .divider {
+    display: none;
+    @media (min-width: 1025px) {
+      display: block;
+      width: 1px; height: 72px; background: $border;
+      flex-shrink: 0; margin: 0 20px;
+    }
+  }
+
+  .tier-section {
+    flex-basis: 100%;
+    display: flex;
+    flex-wrap: wrap; 
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 10px;
+
+    .tier-label {
+      font-size: 12px; color: "#545F7D";
+      font-weight: 400;
+      @include sm { font-size: 12px; }
+    }
+    .stars { display: flex; gap: 3px; }
+
+    @media (min-width: 1025px) {
+      flex-basis: auto;
+      flex-direction: column;
+      align-items: flex-start;
+      margin-bottom: 0;
+      .tier-label { margin-bottom: 6px; }
+    }
+  }
+
+  .balance-section {
+    flex-basis: 100%;
+    min-width: 0;
+
+    .balance-amount {
+      font-size: 16px; font-weight: 700;
+      color: $primary-dark; margin-bottom: 2px;
+      @include xs  { font-size: 17px; }
+      @include sm  { font-size: 18px; }
+      @include md  { font-size: 20px; }
+      @include lg  { font-size: 20px; }
+      @media (min-width: 1281px) { font-size: 22px; margin-bottom: 4px; }
+    }
+    .bank-info {
+      font-size: 11px; color: "#213F7D";
+      font-weight: 400;
+      word-break: break-word;
+      @include sm { font-size: 12px; }
+    }
+
+    @media (min-width: 1025px) {
+      flex-basis: auto;
+    }
+  }
+}
+
+.user-details-page .profile-tabs {
+  display: flex;
+  overflow-x: auto;
+  overflow-y: hidden;
+  justify-content: space-between;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: none;
+  &::-webkit-scrollbar { display: none; }
+  border-bottom: 1px solid $border;
+
+  margin: 0 -12px; padding: 0 12px;
+  @include sm  { margin: 0 -16px; padding: 0 16px; }
+  @include md  { margin: 0 -20px; padding: 0 20px; }
+  @include lg  { margin: 0 -24px; padding: 0 24px; }
+  @media (min-width: 1281px) { margin: 0 -32px; padding: 0 32px; }
+
+  .tab {
+    flex-shrink: 0;
+    white-space: nowrap;
+    cursor: pointer;
+    user-select: none;
+    color: $text-body;
+    border-bottom: 3px solid transparent;
+    margin-bottom: -1px;
+    transition: color 0.2s, border-color 0.2s;
+
+    padding: 10px 8px; font-size: 11px;
+    @include xs  { padding: 11px 9px;  font-size: 11px; }
+    @include sm  { padding: 12px 10px; font-size: 12px; }
+    @include md  { padding: 14px 12px; font-size: 13px; }
+    @include lg  { padding: 16px 14px; font-size: 13px; }
+    @media (min-width: 1281px) { padding: 18px 20px; font-size: 14px; }
+
+    &:hover  { color: $primary-dark; }
+    &.active { color: $primary; border-bottom-color: $primary; font-weight: 600; }
+  }
+}
+
+.user-details-page .details-content {
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  
+
+overflow-x: auto;
+  overflow-y: visible;
+  box-sizing: border-box;
+
+  background: $white;
+  border-radius: 0 0 $radius-lg $radius-lg;
+  box-shadow: $shadow-card;
+
+  padding:  12px 35px;
+
+  @include sm {
+    padding: 0 16px 16px;
+  }
+
+  @include md {
+    padding: 0 20px 20px;
+  }
+
+  @include lg {
+    padding: 0 24px 24px;
+  }
+}
+
+.user-details-page .info-section {
+  padding: 16px 0;
+  border-bottom: 1px solid $border;
+  &:last-child { border-bottom: none; padding-bottom: 0; }
+
+  @include sm  { padding: 18px 0; }
+  @include md  { padding: 22px 0; }
+  @media (min-width: 1025px) { padding: 28px 0; }
+
+  h3 {
+    font-size: 16px; font-weight: 500;
+    color: $primary-dark; margin-bottom: 14px;
+    @include sm  { font-size: 14px; }
+    @include md  { font-size: 15px; margin-bottom: 16px; }
+    @media (min-width: 1025px) { font-size: 16px; margin-bottom: 20px; }
+  }
+}
+
+.user-details-page .info-grid {
+  display: grid;
+  width: 100%;
+  min-width: 0;
+
+  grid-template-columns: 1fr;
+  gap: 30px;
+
+  @media (min-width: 650px) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  @media (min-width: 1024px) {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+  }
+
+  &.grid-3,
+  &.grid-4 {
+    @media (min-width: 650px) {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    @media (min-width: 1024px) {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+  }
+}
+
+.user-details-page .info-item {
+  width: 100%;
+  min-width: 0;
+  max-width: 100%;
+  padding: 10px 0px;
+  display: flex;
+  flex-direction: column;
+
+  label {
+    display: block;
+    text-transform: uppercase;
+    font-size: 12px;
+     font-weight: 400;
+    letter-spacing: 0.06em;
+    font-family: sans-serif;
+    color: $text-light;
+    margin-bottom: 5px;
+    @include md { font-size: 11px; letter-spacing: 0.08em; margin-bottom: 6px; }
+  }
+
+ .info-value {
+  width: 100%;
+  height: 19px;
+  min-width: 0;
+  font-weight: 500;
+  color: "#545F7D";
+font-family: sans-serif;
+  word-break: break-word;
+  font-size: 16px;
+  overflow-wrap: anywhere;
+}
+}
+
+
+@keyframes shimmer {
+  0%   { background-position: -400px 0; }
+  100% { background-position:  400px 0; }
+}
+%sk {
+  background: linear-gradient(90deg, #f0f0f0 25%, #e8e8e8 50%, #f0f0f0 75%);
+  background-size: 800px 100%;
+  animation: shimmer 1.4s infinite;
+  border-radius: 4px;
+}
+.details-skeleton {
+  .skeleton-profile-card {
+    background: $white; border-radius: $radius-lg; box-shadow: $shadow-card;
+    padding: 16px; display: flex; align-items: center; gap: 14px; margin-bottom: 8px;
+    @include sm { padding: 20px 16px; gap: 16px; }
+    @include md { padding: 24px; }
+    .sk-avatar {
+      @extend %sk; border-radius: 50%; flex-shrink: 0;
+      width: 52px; height: 52px;
+      @include sm { width: 60px; height: 60px; }
+      @include md { width: 72px; height: 72px; }
+      @media (min-width: 1281px) { width: 100px; height: 100px; }
+    }
+    .sk-lines { display: flex; flex-direction: column; gap: 10px; flex: 1; }
+  }
+  .skeleton-grid {
+    background: $white; border-radius: $radius-lg; box-shadow: $shadow-card;
+    padding: 16px; display: grid; gap: 14px;
+    grid-template-columns: 1fr;
+    @include sm { grid-template-columns: repeat(2, 1fr); padding: 20px 16px; }
+    @include lg { grid-template-columns: repeat(3, 1fr); padding: 24px; gap: 20px; }
+    .sk-item { display: flex; flex-direction: column; gap: 8px; }
+  }
+  .sk-line {
+    @extend %sk; height: 13px;
+    &.w30 { width: 30%; } &.w40 { width: 40%; }
+    &.w60 { width: 60%; } &.w70 { width: 70%; }
+  }
+}
+
+.fetch-error {
+  display: flex; flex-direction: column; align-items: center;
+  justify-content: center; padding: 48px 16px; gap: 12px;
+  @include md { padding: 80px 24px; }
+  .fetch-error-icon { font-size: 36px; @include md { font-size: 40px; } }
+  .fetch-error-text {
+    font-size: 14px; color: $text-body; text-align: center; max-width: 300px;
+    @include md { font-size: 15px; max-width: 340px; }
+  }
+  .fetch-error-actions {
+    display: flex; flex-direction: column; gap: 8px;
+    width: 100%; max-width: 260px; margin-top: 8px;
+    @include sm { flex-direction: row; justify-content: center; }
+  }
+  .fetch-error-retry, .fetch-error-back {
+    min-height: unset !important; min-width: unset !important;
+    padding: 10px 20px; border-radius: $radius;
+    font-size: 13px; font-weight: 500;
+    transition: all 0.2s; cursor: pointer; text-align: center;
+    box-sizing: border-box; width: 100%;
+    @include sm { width: auto; }
+  }
+  .fetch-error-retry {
+    background: $primary; color: #fff; border: none;
+    &:hover { background: color.adjust(#39CDCC, $lightness: -5%)}
+  }
+  .fetch-error-back {
+    background: none; color: $text-body; border: 1px solid $border;
+    &:hover { background: $bg; }
+  }
+}
+
+.empty-tab {
+  padding: 40px 0; text-align: center; color: $text-light; font-size: 14px;
+  @include md { padding: 60px 0; font-size: 16px; }
+  .empty-tab-icon { font-size: 36px; margin-bottom: 12px; @include md { font-size: 48px; margin-bottom: 16px; } }
+}
+* {
+  max-width: 100%;
+}

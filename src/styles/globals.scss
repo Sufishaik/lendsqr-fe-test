@@ -1,0 +1,70 @@
+$primary:       #39CDCC;
+$primary-dark:  #213F7D;
+$primary-light: #E5F6F6;
+$text-dark:     #213F7D;
+$text-body:     #545F7D;
+$text-light:    #8B98B4;
+$border:        #E0E5F2;
+$bg:            #FBFBFB;
+$white:         #FFFFFF;
+$red:           #E4033B;
+$orange:        #E9B200;
+
+$sidebar-width:  283px;
+$topbar-height:  100px;
+$topbar-mobile:  64px;
+
+$shadow-card:     0px 2px 12px rgba(0,0,0,0.06);
+$shadow-dropdown: 3px 5px 20px rgba(0,0,0,0.10);
+$radius:    4px;
+$radius-lg: 8px;
+
+$bp-xs:  480px;
+$bp-sm:  640px;
+$bp-md:  768px;
+$bp-lg:  1024px;
+$bp-xl:  1280px;
+
+@mixin xs  { @media (max-width: #{$bp-xs})  { @content; } }
+@mixin sm  { @media (max-width: #{$bp-sm})  { @content; } }
+@mixin md  { @media (max-width: #{$bp-md})  { @content; } }
+@mixin lg  { @media (max-width: #{$bp-lg})  { @content; } }
+@mixin xl  { @media (max-width: #{$bp-xl})  { @content; } }
+
+@import url('https://fonts.googleapis.com/css2?family=Work+Sans:wght@400;500;600;700&display=swap');
+
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+html {
+  -webkit-text-size-adjust: 100%;
+  overflow-x: hidden;
+}
+
+body {
+  font-family: 'Work Sans', sans-serif;
+  background: $bg;
+  color: $text-body;
+  font-size: 14px;
+  line-height: 1.5;
+  overflow-x: hidden;
+  -webkit-overflow-scrolling: touch;
+}
+
+a  { text-decoration: none; color: inherit; }
+button { cursor: pointer; font-family: inherit; }
+input, select, textarea { font-family: inherit; }
+img { max-width: 100%; display: block; }
+
+@include sm {
+  button, [role="button"], select {
+    min-height: 44px;
+    min-width: 44px;
+  }
+}
+html,
+body,
+#root {
+  width: 100%;
+  min-height: 100%;
+  overflow-x: hidden;
+}

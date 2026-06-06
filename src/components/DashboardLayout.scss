@@ -1,0 +1,30 @@
+@use '../styles/globals' as *;
+
+.dashboard-layout {
+  display: flex;
+  min-height: 100vh;
+
+  .main-content {
+   margin-left: $sidebar-width;
+    padding-top: $topbar-height;
+
+    flex: 1 1 auto;
+    width: calc(100vw - #{$sidebar-width});
+    max-width: none;
+
+    min-width: 0;
+    min-height: 100vh;
+
+    background: $bg;
+    overflow-x: hidden;
+
+    @include lg {
+      margin-left: 0;
+          width: 100%;
+    }
+
+    @include sm {
+      padding-top: $topbar-mobile;
+    }
+  }
+}

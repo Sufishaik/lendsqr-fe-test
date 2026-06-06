@@ -1,0 +1,52 @@
+@use './variables' as *;
+@import url('https://fonts.googleapis.com/css2?family=Work+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap');
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+html { font-size: 16px; }
+
+body {
+  font-family: $font-family;
+  background: $bg-page;
+  color: $text-body;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+  min-height: 100vh;
+}
+
+a    { text-decoration: none; color: inherit; }
+button { cursor: pointer; border: none; background: none; font-family: inherit; }
+input, select, textarea { font-family: inherit; }
+ul, ol { list-style: none; }
+img { max-width: 100%; display: block; }
+
+// Scrollbar
+::-webkit-scrollbar        { width: 4px; height: 4px; }
+::-webkit-scrollbar-track  { background: transparent; }
+::-webkit-scrollbar-thumb  { background: rgba(33,63,125,0.25); border-radius: 10px; }
+
+// Global status badges
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 6px 16px;
+  border-radius: $r-100;
+  font-size: $fs-14;
+  font-weight: $fw-normal;
+  text-transform: capitalize;
+  white-space: nowrap;
+
+  &::before {
+    content: '';
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    flex-shrink: 0;
+  }
+
+  &--active      { color: $status-active;      background: $status-active-bg;      &::before { background: $status-active; } }
+  &--inactive    { color: $status-inactive;    background: $status-inactive-bg;    &::before { background: $status-inactive; } }
+  &--pending     { color: $status-pending;     background: $status-pending-bg;     &::before { background: $status-pending; } }
+  &--blacklisted { color: $status-blacklisted; background: $status-blacklisted-bg; &::before { background: $status-blacklisted; } }
+}
